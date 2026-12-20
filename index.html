@@ -75,12 +75,12 @@ function fail(i,msg){stop();bad();screen(`<h2>Почти!</h2><div class="hero">
 function win(i){stop();save(i*2+1);good();gift(i)}
 function gift(i){const w=W[i];
  screen(`<h1>Мир ${i+1} пройден!</h1><div class="hero">${w.h.map(img).join('')}</div><div class="box"><h2>${i<4?'Подарок '+(i+1):'Главный подарок'}</h2>${CFG.riddles[i]}<br><button onclick="this.outerHTML=CFG.hints[${i}]">ПОДСКАЗКА</button></div>`+
- (i<4?`<p>Нашёл? Разгадай записку и введи пароль:</p><input id="p" autocomplete="off" autocapitalize="characters"><button id="go">ОТКРЫТЬ МИР ${i+2}</button><p id="m"></p>`:`<button id="go">Я НАШЁЛ!</button>`),w.c);
+ (i<4?`<p>Ответ задания это место. Найди там подарок с запиской, разгадай её и впиши пароль:</p><input id="p" autocomplete="off" autocapitalize="characters"><button id="go">ОТКРЫТЬ МИР ${i+2}</button><p id="m"></p>`:`<button id="go">Я НАШЁЛ!</button>`),w.c);
  clearInterval(music);
  on('go',()=>{ if(i==4){save(10);return finale()}
   const norm=s=>s.trim().toUpperCase().replace(/Ё/g,'Е');
   if(norm(document.getElementById('p').value)==norm(CFG.passwords[i])){save((i+1)*2);good();intro(i+1)}
-  else{bad();document.getElementById('m').textContent='Пароль не тот. Разгадай записку ещё раз.'}});
+  else{const place=['БОТИНОК','ХОЛОДИЛЬНИК','КРОВАТ','ШКАФ'][i],ok=norm(document.getElementById('p').value).includes(place);ok?good():bad();document.getElementById('m').textContent=ok?'Верно, это тайник! Иди туда, найди подарок и записку. Сюда впиши пароль из записки.':'Пароль не тот. Разгадай записку ещё раз.'}});
 }
 function finale(){
  screen(`<h1>С 15-летием!</h1><div class="hero">${img('luffy')}${img('tanjiro')}</div><div class="box">${CFG.final}</div><video id="v" src="video.mp4" controls playsinline preload="metadata" style="display:none;width:100%;border-radius:14px"></video><div class="hero">${img('itadori')}${img('zoro')}</div><button id="go">САЛЮТ</button>`,'#ffcf3f');
